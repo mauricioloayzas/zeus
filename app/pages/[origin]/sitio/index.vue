@@ -42,6 +42,7 @@ const tabs = [
   { key: 'contact_info', label: 'Contacto' },
   { key: 'terms', label: 'Términos' },
   { key: 'privacy', label: 'Privacidad' },
+  { key: 'eliminar_datos', label: 'Eliminación de datos' },
 ] as const
 
 const activeKey = ref<(typeof tabs)[number]['key']>('information')
