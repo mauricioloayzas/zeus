@@ -364,6 +364,7 @@ export type Regimen = '0' | '1' | '2' | '3'
 
 export interface Contribuyente {
   profile_id: string
+  razon_social?: string | null
   nombre_comercial?: string | null
   direccion_matriz?: string | null
   regimen?: Regimen | null
@@ -374,6 +375,7 @@ export interface Contribuyente {
 }
 
 export interface ContribuyenteForm {
+  razon_social?: string
   nombre_comercial?: string
   direccion_matriz?: string
   regimen?: Regimen

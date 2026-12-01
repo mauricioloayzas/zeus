@@ -17,7 +17,7 @@ const taxForm = reactive({ tax_id: '', tax_id_type: 'RUC' as 'RUC' | 'CEDULA' })
 const savingTax = ref(false)
 
 // --- Contribuyente (nombre comercial, dirección, régimen) ---
-const contribuyenteForm = reactive({ nombre_comercial: '', direccion_matriz: '', regimen: '0' as '0' | '1' | '2' | '3' })
+const contribuyenteForm = reactive({ razon_social: '', nombre_comercial: '', direccion_matriz: '', regimen: '0' as '0' | '1' | '2' | '3' })
 const savingContribuyente = ref(false)
 const regimenOptions = [
   { label: 'General', value: '0' },
@@ -53,6 +53,7 @@ async function load() {
     ])
     taxForm.tax_id = profile.tax_id ?? ''
     taxForm.tax_id_type = (profile.tax_id_type as 'RUC' | 'CEDULA') ?? 'RUC'
+    contribuyenteForm.razon_social = contribuyente?.razon_social ?? ''
     contribuyenteForm.nombre_comercial = contribuyente?.nombre_comercial ?? ''
     contribuyenteForm.direccion_matriz = contribuyente?.direccion_matriz ?? ''
     contribuyenteForm.regimen = (contribuyente?.regimen as '0' | '1' | '2' | '3') ?? '0'
@@ -208,6 +209,9 @@ async function deletePunto(p: PuntoEmision) {
           <h2 class="font-semibold text-gray-800">Información tributaria</h2>
         </template>
         <form class="space-y-4" @submit.prevent="saveContribuyente">
+          <UFormField label="Razón social" name="razon_social" help="El nombre legal registrado ante el SRI para este RUC/cédula — si lo dejas vacío se usa el nombre del perfil">
+            <UInput v-model="contribuyenteForm.razon_social" size="lg" class="w-full" />
+          </UFormField>
           <UFormField label="Nombre comercial" name="nombre_comercial" help="Aparece en el detalle del comprobante; si lo dejas vacío se usa la razón social">
             <UInput v-model="contribuyenteForm.nombre_comercial" size="lg" class="w-full" />
           </UFormField>

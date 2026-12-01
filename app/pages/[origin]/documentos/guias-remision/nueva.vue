@@ -113,7 +113,7 @@ async function handleSubmit() {
       info_tributaria: {
         ambiente: form.ambiente as never,
         tipoEmision: '1',
-        razonSocial: activeOrigin.value.profile.name,
+        razonSocial: contribuyente.value?.razon_social || activeOrigin.value.profile.name,
         nombreComercial: contribuyente.value?.nombre_comercial || activeOrigin.value.profile.name,
         codDoc: '06',
         estab: puntoEmisionSeleccionado.value.estab,
